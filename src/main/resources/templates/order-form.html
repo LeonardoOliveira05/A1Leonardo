@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Pizza Order Form</title>
+</head>
+<body>
+
+<h2>Pizza Order Form</h2>
+
+<form th:action="@{/submit}" th:object="${order}" method="post">
+
+    <!-- Customer Name -->
+    Name:
+    <input type="text" th:field="*{customerName}"/>
+    <span th:errors="*{customerName}"></span>
+    <br><br>
+
+    <!-- Size -->
+    Size:
+    <select th:field="*{size}">
+        <option th:each="s : ${sizes}"
+                th:value="${s}"
+                th:text="${s}">
+        </option>
+    </select>
+    <br><br>
+
+    <!-- Crust -->
+    Crust:
+    <select th:field="*{crust}">
+        <option th:each="c : ${crusts}"
+                th:value="${c}"
+                th:text="${c}">
+        </option>
+    </select>
+    <br><br>
+
+    <!-- Toppings -->
+    Toppings:<br>
+    <div th:each="t : ${toppings}">
+        <input type="checkbox"
+               th:value="${t}"
+               th:field="*{toppings}"/>
+        <span th:text="${t}"></span>
+    </div>
+    <br>
+
+    <!-- Quantity -->
+    Quantity:
+    <input type="number" th:field="*{quantity}"/>
+    <span th:errors="*{quantity}"></span>
+    <br><br>
+
+    <!-- Delivery -->
+    Delivery:
+    <input type="checkbox" th:field="*{delivery}"/>
+    <br><br>
+
+    <!-- Address -->
+    Delivery Address:
+    <input type="text" th:field="*{deliveryAddress}"/>
+    <span th:errors="*{deliveryAddress}"></span>
+    <br><br>
+
+    <button type="submit">Place Order</button>
+
+</form>
+
+<br>
+<a href="/history">View Order History</a>
+
+</body>
+</html>

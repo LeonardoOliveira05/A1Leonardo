@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order Summary</title>
+</head>
+<body>
+
+<h2>Order Summary</h2>
+
+<p><strong>Name:</strong>
+    <span th:text="${order.customerName}"></span></p>
+
+<p><strong>Size:</strong>
+    <span th:text="${order.size}"></span></p>
+
+<p><strong>Crust:</strong>
+    <span th:text="${order.crust}"></span></p>
+
+<p><strong>Quantity:</strong>
+    <span th:text="${order.quantity}"></span></p>
+
+<p><strong>Subtotal:</strong> $
+    <span th:text="${order.subtotal}"></span></p>
+
+<p><strong>Discount:</strong> $
+    <span th:text="${order.discountAmount}"></span></p>
+
+<p><strong>Tax:</strong> $
+    <span th:text="${order.tax}"></span></p>
+
+<p><strong>Total:</strong> $
+    <span th:text="${order.total}"></span></p>
+
+<br>
+<a href="/">Place Another Order</a>
+
+</body>
+</html>

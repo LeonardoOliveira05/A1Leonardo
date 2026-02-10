@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order History</title>
+</head>
+<body>
+
+<h2>Order History</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Total</th>
+        <th>Time</th>
+    </tr>
+
+    <tr th:each="o : ${orders}">
+        <td th:text="${o.id}"></td>
+        <td th:text="${o.customerName}"></td>
+        <td th:text="${o.total}"></td>
+        <td th:text="${o.orderTime}"></td>
+    </tr>
+</table>
+
+<br>
+<a href="/">Back to Order Form</a>
+
+</body>
+</html>
